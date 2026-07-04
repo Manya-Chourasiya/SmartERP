@@ -64,7 +64,7 @@ export default function SalesVoucherPage() {
     setShowForm(false);
     setLines([{ stock_item_id: '', quantity: 1, rate: 0, gst_percent: 18, amount: 0 }]);
     setSelectedLedger('');
-    const v = await API.get(`/vouchers/${comp.id}?type=sales`);
+    const v = await API.get(`/vouchers/${company.id}?type=sales`);
     setVouchers(v.data);
   };
 
