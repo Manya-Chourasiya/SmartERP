@@ -64,13 +64,14 @@ export default function SalesVoucherPage() {
     setShowForm(false);
     setLines([{ stock_item_id: '', quantity: 1, rate: 0, gst_percent: 18, amount: 0 }]);
     setSelectedLedger('');
-    const v = await API.get(`/vouchers/${company.id}?type=sales`);
+    const v = await API.get(`/vouchers/${comp.id}?type=sales`);
     setVouchers(v.data);
   };
 
   const downloadPDF = (voucherId: string) => {
     const token = localStorage.getItem('token');
-    window.open(`http://localhost:5000/api/pdf/${voucherId}?token=${token}`, '_blank');
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:5000';
+    window.open(`${baseUrl}/api/pdf/${voucherId}?token=${token}`, '_blank');
   };
 
   return (
